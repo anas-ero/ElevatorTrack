@@ -22,30 +22,46 @@
     "symfony/validator": "6.4.*",
     "symfony/yaml": "6.4.*",
     "twig/extra-bundle": "^3.10",
-    "twig/twig": "^3.10"
+    "twig/twig": "^3.10",
+    "ext-mbstring": "*",
+    "symfony/asset": "6.4.*"
   },
   "require-dev": {
     "symfony/maker-bundle": "^1.61"
   },
   "autoload": {
-    "psr-4": { "App\\": "src/" }
+    "psr-4": {
+      "App\\": "src/"
+    }
   },
   "autoload-dev": {
-    "psr-4": { "App\\Tests\\": "tests/" }
+    "psr-4": {
+      "App\\Tests\\": "tests/"
+    }
   },
   "scripts": {
     "auto-scripts": {
       "cache:clear": "symfony-cmd",
       "assets:install %PUBLIC_DIR%": "symfony-cmd"
     },
-    "post-install-cmd": ["@auto-scripts"],
-    "post-update-cmd": ["@auto-scripts"]
+    "post-install-cmd": [
+      "@auto-scripts"
+    ],
+    "post-update-cmd": [
+      "@auto-scripts"
+    ]
   },
   "extra": {
-    "symfony": { "allow-contrib": false, "require": "6.4.*" }
+    "symfony": {
+      "allow-contrib": false,
+      "require": "6.4.*"
+    }
   },
   "config": {
-    "allow-plugins": { "php-http/discovery": true, "symfony/flex": true },
+    "allow-plugins": {
+      "php-http/discovery": true,
+      "symfony/flex": true
+    },
     "sort-packages": true
   }
 }
