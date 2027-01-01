@@ -28,8 +28,6 @@ export default function App({ userName, roles, csrfToken }) {
         <p className="sidebar-label">MENU PRINCIPAL</p>
         <a className="nav-link active" href="/">Tableau de bord</a>
         {role === 'ROLE_ADMIN' && <a className="nav-link" href="/users">Utilisateurs</a>}
-        {role !== 'ROLE_USER' && <><a className="nav-link" href="/immeubles">Immeubles</a><a className="nav-link" href="/ascenseurs">Ascenseurs</a><a className="nav-link" href="/inspections">Inspections</a></>}
-        <a className="nav-link" href="/pannes">{role === 'ROLE_USER' ? 'Mes signalements' : 'Pannes'}</a>
         <div className="sidebar-bottom"><a className="nav-link" href="/logout"><LogOut size={17}/> Déconnexion</a></div>
       </aside>
       <main className="main-content">
