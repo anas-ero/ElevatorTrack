@@ -1,0 +1,12 @@
+/ .env.local
+/.env.*.local
+/.phpunit.cache
+/.php-cs-fixer.cache
+/.idea/
+/.vscode/
+/.php-version
+/vendor/
+/node_modules/
+/public/build/
+/var/
+/coverage/
