@@ -1,42 +1,41 @@
 <?php
 
-namespace App\\Entity;
+namespace App\Entity;
 
-use App\\Repository\\UserRepository;
-use Doctrine\\ORM\\Mapping as ORM;
-use Symfony\\Component\\Security\\Core\\User\\PasswordAuthenticatedUserInterface;
-use Symfony\\Component\\Security\\Core\\User\\UserInterface;
+use App\Repository\UserRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
-#[ORM\\Entity(repositoryClass: UserRepository::class)]
-#[ORM\\Table(name: 'app_user')]
-#[ORM\\UniqueConstraint(name: 'uniq_user_email', fields: ['email'])]
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\Table(name: 'app_user')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     public const ROLE_ADMIN = 'ROLE_ADMIN';
     public const ROLE_TECHNICIEN = 'ROLE_TECHNICIEN';
     public const ROLE_USER = 'ROLE_USER';
 
-    #[ORM\\Id]
-    #[ORM\\GeneratedValue]
-    #[ORM\\Column]
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\\Column(length: 180, unique: true)]
+    #[ORM\Column(length: 180, unique: true)]
     private ?string $email = null;
 
-    #[ORM\\Column(length: 100)]
+    #[ORM\Column(length: 100)]
     private string $nom = '';
 
-    #[ORM\\Column(length: 100)]
+    #[ORM\Column(length: 100)]
     private string $prenom = '';
 
-    #[ORM\\Column]
+    #[ORM\Column]
     private array $roles = [];
 
-    #[ORM\\Column]
+    #[ORM\Column]
     private string $password = '';
 
-    #[ORM\\Column(options: ['default' => true])]
+    #[ORM\Column(options: ['default' => true])]
     private bool $actif = true;
 
     public function getId(): ?int { return $this->id; }
