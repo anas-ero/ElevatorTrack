@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion | ElevatorTrack{% endblock %}
+{% block body %}
+<main class="auth-shell">
+    <section class="auth-card">
+        <a class="brand" href="{{ path('app_login') }}">ElevatorTrack</a>
+        <p class="eyebrow">ESPACE DE GESTION</p>
+        <h1>Connexion</h1>
+        <p class="muted">Connectez-vous pour accéder à votre espace.</p>
+
+        {% for message in app.flashes('success') %}<div class="alert success">{{ message }}</div>{% endfor %}
+        {% if error %}<div class="alert error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}
+
+        <form method="post" class="auth-form">
+            <label for="username">Adresse e-mail</label>
+            <input id="username" type="email" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus>
+            <label for="password">Mot de passe</label>
+            <input id="password" type="password" name="_password" autocomplete="current-password" required>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit">Se connecter</button>
+        </form>
+        <p class="auth-foot">Pas encore de compte ? <a href="{{ path('app_register') }}">Créer un compte</a></p>
+    </section>
+</main>
+{% endblock %}
