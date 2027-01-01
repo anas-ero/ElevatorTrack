@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Controller;
+namespace App\Controller;
 
-use Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController;
-use Symfony\\Component\\HttpFoundation\\Response;
-use Symfony\\Component\\Routing\\Attribute\\Route;
-use Symfony\\Component\\Security\\Http\\Authentication\\AuthenticationUtils;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
 {
@@ -25,6 +25,6 @@ class SecurityController extends AbstractController
     #[Route('/logout', name: 'app_logout', methods: ['GET'])]
     public function logout(): never
     {
-        throw new \\LogicException('This method is intercepted by the logout firewall.');
+        throw new \LogicException('This method is intercepted by the logout firewall.');
     }
 }
