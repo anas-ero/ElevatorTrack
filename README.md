@@ -1,27 +1,70 @@
 # ElevatorTrack
 
-Application de gestion d'un parc d'ascenseurs, développée avec Symfony 6.4, React et MySQL.
+Application de gestion d'un parc d'ascenseurs, développée avec Symfony 6.4, React, Vite et MySQL.
 
-## Fonctionnalités prévues
+## Rôles
 
-- Authentification et gestion des rôles : responsable d'exploitation, technicien de maintenance et utilisateur enregistré.
-- Inscription publique limitée au rôle utilisateur.
-- Création et gestion des comptes techniciens par l'administrateur.
-- Gestion des immeubles et des ascenseurs.
-- Suivi des inspections et des pannes.
-- Recherche et filtrage.
+- **Responsable d'exploitation (ROLE_ADMIN)** : administration de l'application et création des comptes techniciens.
+- **Technicien de maintenance (ROLE_TECHNICIEN)** : accès aux fonctions de maintenance.
+- **Utilisateur enregistré (ROLE_USER)** : inscription publique et accès utilisateur.
+
+L'inscription publique attribue toujours ROLE_USER côté serveur. Un visiteur ne peut pas choisir son rôle.
 
 ## Stack technique
 
 - PHP 8.1+
-- Symfony 6.4
-- Doctrine ORM
-- MySQL
-- React
-- Vite
-- Twig
-- Symfony Security
+- Symfony 6.4 / Symfony Security
+- Doctrine ORM et Doctrine Migrations
+- MySQL 8
+- React 18 et Vite
+- Twig pour les pages d'authentification et le shell de l'application
 
-## Démarrage
+## Installation locale
 
-Les instructions d'installation seront complétées avec la configuration du projet. Ne jamais committer de secrets ou de mots de passe réels.
+1. Installer les dépendances PHP :
+
+   ```bash
+   composer install
+   ```
+
+2. Copier `.env.example` vers `.env.local`, puis adapter `DATABASE_URL` à votre MySQL :
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Créer la base et appliquer les migrations :
+
+   ```bash
+   php bin/console doctrine:database:create
+   php bin/console doctrine:migrations:migrate
+   ```
+
+4. Installer les dépendances JavaScript et compiler React :
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+5. Créer le premier compte administrateur. Le mot de passe sera demandé de manière masquée :
+
+   ```bash
+   php bin/console app:create-admin admin@example.com Nom Prenom
+   ```
+
+6. Lancer le serveur Symfony :
+
+   ```bash
+   symfony server:start
+   ```
+
+Pour recompiler automatiquement les assets après modification du code React, lancer `npm run dev` dans un second terminal.
+
+## État actuel
+
+La fondation du projet et le premier périmètre d'authentification sont en cours sur la branche `feat/project-foundation-auth` : inscription, connexion, rôles, création du premier administrateur et création des comptes techniciens par l'administrateur.
+
+Les modules immeubles, ascenseurs, inspections, pannes et recherche seront implémentés dans les étapes suivantes.
+
+Ne jamais committer de mots de passe réels, de secrets ou de fichiers `.env.local`.
