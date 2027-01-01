@@ -41,7 +41,7 @@ class CreateAdminCommand extends Command
             return Command::FAILURE;
         }
 
-        $question = new \\Symfony\\Component\\Console\\Question\\Question('Administrator password: ');
+        $question = new \Symfony\Component\Console\Question\Question('Administrator password: ');
         $question->setHidden(true);
         $question->setHiddenFallback(false);
         $password = (string) $this->getHelper('question')->ask($input, $output, $question);
