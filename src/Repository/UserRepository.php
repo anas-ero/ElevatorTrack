@@ -1,15 +1,14 @@
 <?php
 
-namespace App\\Repository;
+namespace App\Repository;
 
-use App\\Entity\\User;
-use Doctrine\\Bundle\\DoctrineBundle\\Repository\\ServiceEntityRepository;
-use Doctrine\\Persistence\\ManagerRegistry;
-use Symfony\\Component\\Security\\Core\\User\\PasswordAuthenticatedUserInterface;
-use Symfony\\Component\\Security\\Core\\User\\UserProviderInterface;
-use Symfony\\Component\\Security\\Core\\Exception\\UnsupportedUserException;
+use App\Entity\User;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
-class UserRepository extends ServiceEntityRepository implements UserProviderInterface
+class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -19,7 +18,7 @@ class UserRepository extends ServiceEntityRepository implements UserProviderInte
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
         if (!$user instanceof User) {
-            throw new UnsupportedUserException(sprintf('Instances of "%s" are not supported.', $user::class));
+            throw new \InvalidArgumentException(sprintf('Instances of "%s" are not supported.', $user::class));
         }
 
         $user->setPassword($newHashedPassword);
