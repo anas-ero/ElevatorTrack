@@ -1,5 +1,8 @@
 {% extends 'base.html.twig' %}
 {% block title %}Tableau de bord | ElevatorTrack{% endblock %}
 {% block body %}
-<div id="root" data-user-name="{{ app.user.prenom|e('html_attr') }} {{ app.user.nom|e('html_attr') }}" data-user-roles="{{ app.user.roles|json_encode|e('html_attr') }}"></div>
+<div id="root"
+     data-user-name="{{ app.user.prenom|e('html_attr') }} {{ app.user.nom|e('html_attr') }}"
+     data-user-roles="{{ app.user.roles|json_encode|e('html_attr') }}"
+     data-csrf-token="{{ csrf_token('users_create_technician')|e('html_attr') }}"></div>
 {% endblock %}
