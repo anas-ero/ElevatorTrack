@@ -27,7 +27,7 @@ L'inscription publique attribue toujours ROLE_USER côté serveur. Un visiteur n
    composer install
    ```
 
-2. Copier `.env.example` vers `.env.local`, puis adapter `DATABASE_URL` à votre MySQL :
+2. Copier `.env.example` vers `.env.local`, puis adapter `APP_SECRET` (valeur aléatoire) et `DATABASE_URL` à votre MySQL :
 
    ```bash
    cp .env.example .env.local
