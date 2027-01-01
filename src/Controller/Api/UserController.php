@@ -9,6 +9,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/api/users')]
@@ -31,8 +33,13 @@ class UserController extends AbstractController
     }
 
     #[Route('', name: 'api_users_create_technician', methods: ['POST'])]
-    public function createTechnician(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): JsonResponse
+    public function createTechnician(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher, CsrfTokenManagerInterface $csrfTokenManager): JsonResponse
     {
+        $token = new CsrfToken('users_create_technician', (string) $request->headers->get('X-CSRF-TOKEN'));
+        if (!$csrfTokenManager->isTokenValid($token)) {
+            return $this->json(['message' => 'Jeton CSRF invalide.'], 403);
+        }
+
         $data = json_decode($request->getContent(), true);
         if (!is_array($data)) {
             return $this->json(['message' => 'Corps JSON invalide.'], 400);
