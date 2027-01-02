@@ -4,5 +4,6 @@
 <div id="root"
      data-user-name="{{ app.user.prenom|e('html_attr') }} {{ app.user.nom|e('html_attr') }}"
      data-user-roles="{{ app.user.roles|json_encode|e('html_attr') }}"
-     data-csrf-token="{{ csrf_token('users_create_technician')|e('html_attr') }}"></div>
+     data-csrf-token="{{ csrf_token('users_create_technician')|e('html_attr') }}"
+     data-api-csrf-token="{{ csrf_token('api')|e('html_attr') }}"></div>
 {% endblock %}
