@@ -113,7 +113,8 @@ class ParcController extends AbstractController
     #[Route('/pannes/{id}', methods:['PATCH','DELETE'])]
     public function updateBreakdown(int $id, Request $r): JsonResponse {
         if($e=$this->validWrite($r)) return $e; $p=$this->em->find(Panne::class,$id); if(!$p) return $this->json(['error'=>'Panne introuvable.'],404);
-        if($r->isMethod('DELETE')) { $this->em->remove($p); $this->em->flush(); return $this->json(['success'=>true]); }\n        $status=$this->data($r)['statut']??''; if(!in_array($status,['OUVERTE','EN_COURS','RESOLUE'],true)) return $this->json(['error'=>'Statut invalide.'],422);
+        if($r->isMethod('DELETE')) { $this->em->remove($p); $this->em->flush(); return $this->json(['success'=>true]); }
+        $status=$this->data($r)['statut']??''; if(!in_array($status,['OUVERTE','EN_COURS','RESOLUE'],true)) return $this->json(['error'=>'Statut invalide.'],422);
         $p->setStatut($status)->setDateResolution($status==='RESOLUE'?new \DateTimeImmutable():null); $this->em->flush(); return $this->json($this->breakdown($p));
     }
 }
