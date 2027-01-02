@@ -11,6 +11,7 @@ if (root) {
         userName={root.dataset.userName || 'Utilisateur'}
         roles={JSON.parse(root.dataset.userRoles || '[]')}
         csrfToken={root.dataset.csrfToken || ''}
+        apiCsrfToken={root.dataset.apiCsrfToken || ''}
       />
     </React.StrictMode>
   );
