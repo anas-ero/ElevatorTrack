@@ -68,3 +68,20 @@ La fondation du projet et le premier périmètre d'authentification sont en cour
 Les modules immeubles, ascenseurs, inspections, pannes et recherche seront implémentés dans les étapes suivantes.
 
 Ne jamais committer de mots de passe réels, de secrets ou de fichiers `.env.local`.
+
+
+## Modules métier implémentés
+
+- **Immeubles** : création, consultation, modification et suppression (si aucun ascenseur n'est associé).
+- **Ascenseurs** : création, consultation, recherche par numéro de série, marque ou adresse, filtrage par immeuble, modification et suppression.
+- **Inspections** : enregistrement des inspections avec calcul de la prochaine échéance annuelle.
+- **Pannes** : déclaration et suivi des statuts Ouverte, En cours et Résolue.
+- **Tableau de bord** : compteurs des ascenseurs, immeubles, inspections arrivées à échéance et pannes non résolues.
+
+Les endpoints métier sont protégés par authentification et jeton CSRF pour les écritures. Après installation des dépendances, exécuter :
+
+```bash
+php bin/console doctrine:migrations:migrate
+npm run build
+```
+
